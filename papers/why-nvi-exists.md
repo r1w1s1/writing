@@ -1,4 +1,4 @@
-# NVI WAS NOT WRITTEN TO IMPROVE VI. IT WAS WRITTEN SO VI COULD SURVIVE.
+# NVI Was Not Written to Improve Vi. It Was Written so Vi Could Survive.
 
 ## TL;DR
 

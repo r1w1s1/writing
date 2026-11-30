@@ -1,4 +1,4 @@
-# IDEs, UNIX, AND THE OLD WORKFLOW THAT NEVER WENT AWAY
+# IDEs, Unix, and the Old Workflow That Never Went Away
 
 ## TL;DR
 

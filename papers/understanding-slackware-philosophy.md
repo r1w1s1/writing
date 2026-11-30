@@ -1,4 +1,4 @@
-# UNDERSTANDING SLACKWARE’S PHILOSOPHY
+# Understanding Slackware’s Philosophy
 
 ## OVERVIEW
 
