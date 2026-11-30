@@ -1,12 +1,12 @@
 # Understanding Slackware’s Philosophy
 
-## OVERVIEW
+## Overview
 
 Slackware is one of the oldest surviving GNU/Linux distributions. Rather than chasing trends or rapid change, Slackware has always prioritized simplicity, transparency, and long-term stability.
 
 This document explains the design philosophy behind Slackware, the trade-offs it makes, and why those choices still matter today.
 
-## HISTORICAL CONTEXT
+## Historical Context
 
 Slackware was first released in 1993 and has been maintained since then by Patrick Volkerding.
 
@@ -14,7 +14,7 @@ Unlike many modern distributions, Slackware did not evolve around corporate back
 
 Releases are made when the system is considered ready, not according to a fixed calendar.
 
-## SIMPLICITY AS A CORE PRINCIPLE
+## Simplicity as a Core Principle
 
 Slackware values internal simplicity over convenience.
 
@@ -22,15 +22,15 @@ Configuration files are plain text. System behavior is explicit rather than heav
 
 This does not necessarily make Slackware easier to use, but it makes the system easier to understand, debug, and maintain over time.
 
-## CONSERVATIVE SOFTWARE CHOICES
+## Conservative Software Choices
 
 Slackware favors well-tested software and avoids unnecessary churn.
 
-New technologies are adopted cautiously and only when they are mature and clearly beneficial. Examples include the late adoption of PAM and elogind, which were only introduced in Slackware 15.0 after long evaluation.
+New technologies are adopted cautiously and only when they are mature and clearly beneficial. Examples include the late adoption of PAM and `elogind`, which were only introduced in Slackware 15.0 after long evaluation.
 
 This conservatism reduces surprise, breakage, and long-term maintenance costs.
 
-## NO AUTOMATIC DEPENDENCY RESOLUTION
+## No Automatic Dependency Resolution
 
 Slackware does not use automatic dependency resolution.
 
@@ -38,15 +38,15 @@ Instead, the official full installation is intended to provide a complete set, s
 
 This approach avoids the complexity and failure modes commonly found in automatic dependency solvers, at the cost of requiring more awareness from the administrator.
 
-## PLAIN PACKAGE MANAGEMENT
+## Plain Package Management
 
 Package management in Slackware is intentionally simple.
 
-Packages are standard tarballs (.txz). Tools such as installpkg, removepkg, and upgradepkg perform exactly what their names suggest. Installed package information is stored in plain text under /var/lib/pkgtools.
+Packages are standard tarballs (`.txz`). Tools such as `installpkg`, `removepkg`, and `upgradepkg` perform exactly what their names suggest. Installed package information is stored in plain text under `/var/lib/pkgtools`.
 
 There is no background service, no hidden state, and no opaque metadata.
 
-## VANILLA UPSTREAM SOFTWARE
+## Vanilla Upstream Software
 
 Slackware ships software that is as close to upstream as possible.
 
@@ -54,7 +54,7 @@ Patches are minimal and applied only when necessary. When patches are necessary,
 
 This makes Slackware predictable for users familiar with upstream software and documentation.
 
-## MINIMALISM AND USER RESPONSIBILITY
+## Minimalism and User Responsibility
 
 Slackware assumes an engaged system administrator.
 
@@ -62,35 +62,31 @@ It does not attempt to hide complexity behind graphical tools or automated confi
 
 This model favors learning, control, and long-term system mastery.
 
-## NO SYSTEMD
+## No systemd
 
-Slackware deliberately avoids systemd and retains traditional BSD-style initialization scripts.
+Slackware deliberately avoids `systemd` and retains traditional BSD-style initialization scripts.
 
 This choice aligns with Slackware’s preference for simple, auditable startup mechanisms and avoids tightly coupled management layers.
 
-## WHO SLACKWARE IS FOR
+## Who Slackware Is For
 
 Slackware is well suited for users who:
 
 - value stability over novelty
-
 - want full control over their system
-
 - prefer understanding how things work internally
-
 - are comfortable editing configuration files
-
 - appreciate long-term consistency
 
 It is less suitable for users who expect automatic configuration, frequent upgrades, or distribution-specific abstractions.
 
-## WHY SLACKWARE STILL MATTERS
+## Why Slackware Still Matters
 
 In an ecosystem increasingly dominated by complexity and abstraction, Slackware serves as a reminder that a Unix-like system can remain simple, transparent, and robust.
 
 Its philosophy emphasizes clarity over convenience and understanding over automation — values that remain relevant regardless of trends.
 
-## CONCLUSION
+## Conclusion
 
 Slackware’s philosophy is not about being old-fashioned or resistant to change. It is about making deliberate choices, understanding trade-offs, and preserving simplicity where it matters.
 

@@ -4,55 +4,139 @@ As a long-time Linux user who recently adopted NixOS, I wanted a concise referen
 
 This quick reference covers the essential commands for maintaining a channel-based NixOS system.
 
-## System updates
+## System Updates
 
-**`nixos-version`** — Show the current NixOS version.
+Show the current NixOS version.
 
-**`sudo nix-channel --list`** — List configured system channels.
+```sh
+nixos-version
+```
 
-**`sudo nix-channel --update`** — Update system channels.
+List configured system channels.
 
-**`sudo nixos-rebuild dry-build`** — Preview required builds and downloads.
+```sh
+sudo nix-channel --list
+```
 
-**`sudo nixos-rebuild switch`** — Build and activate the updated system.
+Update system channels.
 
-**`sudo nixos-rebuild switch --upgrade`** — Update and rebuild in one step.
+```sh
+sudo nix-channel --update
+```
 
-## Configuration management
+Preview required builds and downloads.
 
-**`sudo vim /etc/nixos/configuration.nix`** — Edit the system configuration.
+```sh
+sudo nixos-rebuild dry-build
+```
 
-**`sudo nixfmt /etc/nixos/configuration.nix`** — Format the configuration (requires nixfmt).
+Build and activate the updated system.
 
-**`nix-instantiate --parse /etc/nixos/configuration.nix >/dev/null`** — Validate configuration syntax.
+```sh
+sudo nixos-rebuild switch
+```
 
-**`sudo nix-instantiate '<nixpkgs/nixos>' -A system`** — Evaluate the system configuration.
+Update and rebuild in one step.
 
-**`sudo nixos-rebuild build`** — Build without activating.
+```sh
+sudo nixos-rebuild switch --upgrade
+```
 
-**`sudo nixos-rebuild switch`** — Build and activate the configuration.
+## Configuration Management
 
-## System generations
+Edit the system configuration.
 
-**`sudo nixos-rebuild list-generations`** — List system generations.
+```sh
+sudo vim /etc/nixos/configuration.nix
+```
 
-**`sudo nixos-rebuild switch --rollback`** — Roll back to the previous generation.
+Format the configuration (requires `nixfmt`).
 
-**`sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations 42 43 44`** — Delete specific generations (verify generation numbers first).
+```sh
+sudo nixfmt /etc/nixos/configuration.nix
+```
 
-**`sudo /nix/var/nix/profiles/system/bin/switch-to-configuration boot`** — Refresh boot entries without rebuilding.
+Validate configuration syntax.
 
-## Garbage collection and storage optimization
+```sh
+nix-instantiate --parse /etc/nixos/configuration.nix >/dev/null
+```
 
-**`sudo nix-collect-garbage`** — Collect unreachable store paths while preserving generations.
+Evaluate the system configuration.
 
-**`sudo nix-collect-garbage -d`** — Delete old profile generations and collect garbage.
+```sh
+sudo nix-instantiate '<nixpkgs/nixos>' -A system
+```
 
-**`sudo nix-collect-garbage --delete-older-than 7d`** — Delete generations older than seven days and collect garbage.
+Build without activating.
 
-**`sudo nix-store --optimise`** — Deduplicate identical store files using hard links.
+```sh
+sudo nixos-rebuild build
+```
 
-**`sudo du -sh /nix/store`** — Check Nix store disk usage.
+Build and activate the configuration.
+
+```sh
+sudo nixos-rebuild switch
+```
+
+## System Generations
+
+List system generations.
+
+```sh
+sudo nixos-rebuild list-generations
+```
+
+Roll back to the previous generation.
+
+```sh
+sudo nixos-rebuild switch --rollback
+```
+
+Delete specific generations (verify generation numbers first).
+
+```sh
+sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations 42 43 44
+```
+
+Refresh boot entries without rebuilding.
+
+```sh
+sudo /nix/var/nix/profiles/system/bin/switch-to-configuration boot
+```
+
+## Garbage Collection and Storage Optimization
+
+Collect unreachable store paths while preserving generations.
+
+```sh
+sudo nix-collect-garbage
+```
+
+Delete old profile generations and collect garbage.
+
+```sh
+sudo nix-collect-garbage -d
+```
+
+Delete generations older than seven days and collect garbage.
+
+```sh
+sudo nix-collect-garbage --delete-older-than 7d
+```
+
+Deduplicate identical store files using hard links.
+
+```sh
+sudo nix-store --optimise
+```
+
+Check Nix store disk usage.
+
+```sh
+sudo du -sh /nix/store
+```
 
 Warning: Deleted generations are no longer available for rollback. Refresh boot entries after deleting system generations. Automatic age-based garbage collection may also remove older generations you intended to keep.
 
@@ -65,9 +149,7 @@ I also contributed this quick reference to the official NixOS Wiki:
 Useful resources:
 
 - NixOS Packages: <https://search.nixos.org/packages>
-
 - NixOS Options: <https://search.nixos.org/options>
-
 - NixOS Manual: <https://nixos.org/manual/nixos/stable/>
 
 Keep it simple.
