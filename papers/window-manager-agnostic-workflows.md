@@ -1,4 +1,4 @@
-# WINDOW MANAGER AGNOSTIC WORKFLOWS
+# Window Manager Agnostic Workflows
 
 ## TL;DR
 

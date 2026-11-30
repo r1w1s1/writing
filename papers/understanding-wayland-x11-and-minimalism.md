@@ -1,4 +1,4 @@
-# WAYLAND, X11, AND THE TRADE-OFFS OF MINIMALISM
+# Wayland, X11, and the Trade-offs of Minimalism
 
 ## TL;DR
 
