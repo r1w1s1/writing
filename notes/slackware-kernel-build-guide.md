@@ -1,0 +1,127 @@
+# `BUILDING` A `NEW` `KERNEL` `FROM` `THE` `SLACKWARE` `TESTING` `TREE`
+
+This guide uses Slackware's testing/source kernel tree as a base for upgrading to a newer upstream version while preserving Slackware's structure.
+
+## 1. Mirror Slackware Testing Kernel Source
+
+Mirror the current testing kernel tree:
+
+```sh
+lftp -c "open https://mirrors.kernel.org/slackware/slackware64-current/source/k618/; mirror . k618"
+```
+
+## 2. Prepare New Kernel Version
+
+Rename the directory to reflect the new branch:
+
+```sh
+mv k618 linux-6.19.x
+cd linux-6.19.x
+```
+
+Remove the old tarball:
+
+```sh
+rm linux-6.18.20.tar.*
+```
+
+Download the new upstream kernel:
+
+```sh
+wget https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.19.11.tar.{xz,sign}
+```
+
+Verify the kernel signature:
+
+```sh
+xz -cd linux-6.19.11.tar.xz | \
+gpg --verify linux-6.19.11.tar.sign -
+```
+
+The signature applies to the uncompressed tar archive. The corresponding kernel signing key must be available in your `GPG` keyring. For Greg Kroah-Hartman's releases, it can be located with:
+
+```sh
+gpg --locate-keys gregkh@kernel.org
+```
+
+## 3. Update Kernel Config
+
+Extract kernel sources to `/usr/src`:
+
+```sh
+sudo tar -xf linux-6.19.11.tar.xz -C /usr/src
+sudo ln -sfn linux-6.19.11 /usr/src/linux
+```
+
+Copy existing Slackware config:
+
+```sh
+sudo cp kernel-configs/config-6.18.20.x64 /usr/src/linux/.config
+```
+
+Update configuration:
+
+```sh
+cd /usr/src/linux
+sudo make olddefconfig
+```
+
+Save updated config back to build tree:
+
+```sh
+cp .config ~/linux-6.19.x/kernel-configs/config-6.19.11.x64
+```
+
+### 3.1 Apply Patches (optional)
+
+Patches from `git`.kernel.org must be downloaded manually using a browser; the site is protected by Anubis and blocks tools like curl and wget.
+
+To apply a patch manually:
+
+```sh
+cd /usr/src/linux
+sudo patch -p1 < your-fix.patch
+```
+
+## 4. Build Slackware Kernel Packages
+
+From inside linux-6.19.x directory:
+
+```sh
+sudo ./kernel-source.SlackBuild
+
+sudo KERNEL_SOURCE=/usr/src/linux \
+     KERNEL_CONFIG=./kernel-configs/config-6.19.11.x64 \
+     BUILD=1 \
+     ./kernel-generic.SlackBuild
+
+sudo VERSION=6.19.11 BUILD=1 ./kernel-headers.SlackBuild
+```
+
+## 5. Install the New Kernel
+
+```sh
+sudo upgradepkg --install-new /tmp/kernel-generic-6.19.11-x86_64-1.txz
+sudo upgradepkg --install-new /tmp/kernel-headers-6.19.11-noarch-1.txz
+```
+
+## Initrd Handling
+
+Slackware's kernel-generic package includes `doinst.sh`, which runs `geninitrd` after installation when appropriate.
+
+Behavior is controlled by:
+
+`/etc/default/geninitrd`
+
+Manual initrd generation is normally unnecessary.
+
+## Notes
+
+- Keep the package names and SlackBuild names unchanged.
+- Use the kernel version to distinguish packages.
+- Preserve Slackware's directory layout for compatibility.
+- Testing directories may change; mirror once and maintain locally.
+
+This workflow mirrors Slackware's source/k structure while allowing independent upstream kernel tracking.
+
+Last Modified: 2026-01-03 00:00:00 `UTC`
